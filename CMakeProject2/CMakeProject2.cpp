@@ -22,7 +22,24 @@ int main() {
 	bool flag = false;
 	for (int i = 0; i < size - 1; i++) {
 		for (int k = 0; k < size - 1; k++) {
-			if (k != i && arr[i] + arr[k] > 25) {
+			//сумма цифр 1 
+			int n1 = arr[i];
+			int sum1 = 0;
+			while (n1 != 0)
+			{
+				sum1 += n1 % 10;
+				n1 /= 10;
+			}
+			//сумма цифр 2
+			int n2 = arr[k];
+			int sum2 = 0;
+			while (n2 != 0)
+			{
+				sum2 += n2 % 10;
+				n2 /= 10;
+			}
+
+			if (k != i && sum1 + sum2 > 25) {
 				flag = true;
 			}
 
@@ -30,15 +47,12 @@ int main() {
 	}
 
 
-
 	if (flag) {
 		int t;
-
 		// cортировка массива пузырьком
 		for (int i = 0; i < size - 1; i++) {
 			for (int k = 0; k < size - i - 1; k++) {
 				if (arr[k] > arr[k + 1]) {
-					// меняем элементы местами
 					t = arr[k];
 					arr[k] = arr[k + 1];
 					arr[k + 1] = t;
@@ -49,6 +63,7 @@ int main() {
 			cout << arr[i] << " ";
 		}
 	}
+	cout <<"\n";
 
 	//пункт 2 
 
@@ -76,14 +91,19 @@ int main() {
 			target = col;
 		}
 	}
-	for (int row = 0; row < 3; row++) {
-		matrix[row][target] = 100;
-	}
-	for (int row = 0; row < 3; row++) {
-		for (int col = 0; col < 4; col++) {
-			cout << matrix[row][col] << " ";
+	if (target != -1) {
+		for (int row = 0; row < 3; row++) {
+			matrix[row][target] = 100;
 		}
-		cout << "\n";
+		for (int row = 0; row < 3; row++) {
+			for (int col = 0; col < 4; col++) {
+				cout << matrix[row][col] << " ";
+			}
+			cout << "\n";
+		}
+	}
+	else {
+		cout << "столбец не найден";
 	}
 }
 
